@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ requirement.title }}{% endblock %}
+
+{% block content %}
+
+<section class="card">
+    <h1>{{ requirement.title }}</h1>
+
+    <p><strong>ID:</strong> REQ-{{ requirement.id }}</p>
+    <p><strong>Epic:</strong> {{ requirement.epic.title }}</p>
+
+    <h3>Acceptance Criteria</h3>
+    <p>{{ requirement.acceptance_criteria }}</p>
+
+    <div class="actions">
+        <a class="button"
+           href="/requirements/{{ requirement.id }}/edit">
+            Edit Requirement
+        </a>
+
+        <a class="button"
+           href="/requirements/{{ requirement.id }}/test-cases/new">
+            Add Test Case
+        </a>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Linked Test Cases</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Test Case</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for test_case in test_cases %}
+            <tr>
+                <td>TC-{{ test_case.id }}</td>
+
+                <td>{{ test_case.title }}</td>
+
+                <td>
+                    <div class="actions">
+
+                        <a href="/test-cases/{{ test_case.id }}/edit">
+                            Edit
+                        </a>
+
+                        <a href="/test-cases/{{ test_case.id }}/runs/new">
+                            Start Test Execution
+                        </a>
+
+                        <a href="/test-cases/{{ test_case.id }}/runs">
+                            Execution History
+                        </a>
+
+                        <form method="post"
+                              action="/test-cases/{{ test_case.id }}/copy">
+                            <button type="submit">Copy</button>
+                        </form>
+
+                    </div>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="3">No test cases found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/projects/{{ requirement.epic.project_id }}/requirements">
+        Back to Requirements
+    </a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<div class="title-row">
+  <h1>Projects</h1>
+  <a class="button" href="/projects/new">New project</a>
+</div>
+<p class="tools">
+  {% if show_archived %}
+  <a href="/projects">Hide archived</a>
+  {% else %}
+  <a href="/projects?show_archived=1">Show archived</a>
+  {% endif %}
+</p>
+{% if projects %}
+<table>
+  <thead>
+    <tr><th>Title</th><th>State</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for project in projects %}
+    <tr>
+      <td><a href="/projects/{{ project.id }}">{{ project.title }}</a></td>
+      <td>{% if project.archived %}Archived{% else %}Active{% endif %}</td>
+      <td><a href="/projects/{{ project.id }}/edit">Edit</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No projects in this list yet.</p>
+{% endif %}
+{% endblock %}

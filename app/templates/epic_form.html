@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Epic Form{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Epic Form</h1>
+    <p>Project: {{ project.title }}</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ action }}">
+        <label for="title">Epic Name</label>
+        <input type="text" id="title" name="title"
+               value="{{ title }}" maxlength="200" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description"
+                  maxlength="5000">{{ description }}</textarea>
+
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+            {% for level in ["high", "medium", "low"] %}
+                <option value="{{ level }}"
+                    {% if priority == level %}selected{% endif %}>
+                    {{ level | capitalize }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <div class="actions">
+            <button type="submit">Save Epic</button>
+            <a href="/projects/{{ project.id }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

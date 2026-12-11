@@ -1,0 +1,5 @@
+# Alpine and Debian images run /bin/sh. Windows CRLF breaks those scripts.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf
+*.sql text eol=lf

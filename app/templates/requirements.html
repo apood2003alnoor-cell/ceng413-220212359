@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Requirements{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Requirements</h1>
+    <p>Project: {{ project.title }}</p>
+
+    <form method="get"
+          action="/projects/{{ project.id }}/requirements">
+
+        <label for="q">Search Requirements</label>
+        <input type="text" id="q" name="q"
+               value="{{ q }}"
+               placeholder="Search requirements">
+
+        <label for="epic_id">Filter by Epic</label>
+        <select id="epic_id" name="epic_id">
+            <option value="0">All Epics</option>
+
+            {% for epic in epics %}
+                <option value="{{ epic.id }}"
+                    {% if epic_id == epic.id %}selected{% endif %}>
+                    {{ epic.title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>
+            <input type="checkbox" name="show_archived"
+                   value="1"
+                   {% if show_archived %}checked{% endif %}>
+            Show Archived Epics
+        </label>
+
+        <div class="actions">
+            <button type="submit">Filter</button>
+            <a href="/projects/{{ project.id }}/requirements">
+                Clear Filters
+            </a>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Requirements List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Requirement</th>
+                <th>Epic</th>
+                <th>Acceptance Criteria</th>
+                <th>Test Cases</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for requirement in requirements %}
+            <tr>
+                <td>REQ-{{ requirement.id }}</td>
+                <td>{{ requirement.title }}</td>
+                <td>{{ requirement.epic.title }}</td>
+                <td>{{ requirement.acceptance_criteria }}</td>
+                <td>{{ requirement.test_cases | length }}</td>
+                <td>
+                    <div class="actions">
+                        <a href="/requirements/{{ requirement.id }}">
+                            View
+                        </a>
+
+                        <a href="/requirements/{{ requirement.id }}/edit">
+                            Edit
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No requirements found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/projects/{{ project.id }}">Back to Project</a>
+</section>
+{% endblock %}

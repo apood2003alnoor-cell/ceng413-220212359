@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ sprint.title }}</h1>
+<p>
+    <a class="button" href="/sprints/{{ sprint.id }}/board">
+        View Sprint Board
+    </a>
+</p>
+<p>Project: {{ project.title }}</p>
+
+<div class="actions">
+    <a class="button" href="/sprints/{{ sprint.id }}/edit">
+        Edit Sprint
+    </a>
+
+    <a class="button secondary"
+       href="/projects/{{ project.id }}/sprints">
+        Back to Sprints
+    </a>
+</div>
+
+<div class="card">
+
+    <h2>Sprint Information</h2>
+
+    <p><strong>ID:</strong> SPR-{{ sprint.id }}</p>
+    <p><strong>Goal:</strong> {{ sprint.goal }}</p>
+    <p><strong>Start Date:</strong> {{ sprint.start_date }}</p>
+    <p><strong>End Date:</strong> {{ sprint.end_date }}</p>
+    <p><strong>Status:</strong> {{ sprint.status | capitalize }}</p>
+
+    <form method="post"
+          action="/sprints/{{ sprint.id }}/status">
+
+        <label>Change Status</label>
+
+        <select name="status">
+            {% for item in statuses %}
+            <option value="{{ item }}"
+                {% if sprint.status == item %}selected{% endif %}>
+                {{ item | capitalize }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Update Status</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Add Requirement</h2>
+
+    {% if available %}
+
+    <form method="post"
+          action="/sprints/{{ sprint.id }}/requirements">
+
+        <select name="requirement_id" required>
+            {% for requirement in available %}
+            <option value="{{ requirement.id }}">
+                REQ-{{ requirement.id }} - {{ requirement.title }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Add Requirement</button>
+
+    </form>
+
+    {% else %}
+
+    <p>No available requirements to add.</p>
+
+    {% endif %}
+
+</div>
+
+<div class="card">
+
+    <h2>Assigned Requirements ({{ requirements | length }})</h2>
+
+    {% if requirements %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Requirement</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for requirement in requirements %}
+            <tr>
+                <td>REQ-{{ requirement.id }}</td>
+
+                <td>
+                    <a href="/requirements/{{ requirement.id }}">
+                        {{ requirement.title }}
+                    </a>
+                </td>
+
+                <td>
+                    <form method="post"
+                          action="/sprints/{{ sprint.id }}/requirements/{{ requirement.id }}/remove">
+
+                        <button type="submit">Remove</button>
+
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+    <p>No requirements assigned to this sprint.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

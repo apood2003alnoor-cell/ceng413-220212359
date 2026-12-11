@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Test Execution{% endblock %}
+
+{% block content %}
+
+<section class="card">
+    <h1>Test Execution</h1>
+
+    <h2>{{ test_run.test_case_title }}</h2>
+
+    <p>Test Run ID: {{ test_run.id }}</p>
+    <p>Executed By: {{ test_run.executed_by or "Not specified" }}</p>
+    <p>Started At: {{ test_run.started_at | localtime }}</p>
+
+    <p>
+        Status:
+        <strong>{{ test_run.status | replace("_", " ") | title }}</strong>
+    </p>
+
+    {% if test_run.notes %}
+        <p>Notes: {{ test_run.notes }}</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Test Steps and Results</h2>
+
+    {% for result in steps %}
+        <div class="card">
+            <h3>Step {{ result.position }}</h3>
+
+            <p>{{ result.instruction }}</p>
+
+            <form method="post"
+                  action="/test-runs/{{ test_run.id }}/steps/{{ result.id }}">
+
+                <label for="status-{{ result.id }}">
+                    Result Status
+                </label>
+
+                <select id="status-{{ result.id }}"
+                        name="status"
+                        {% if test_run.status != "in_progress" %}disabled{% endif %}
+                        required>
+
+                    {% for status in step_statuses %}
+                        <option value="{{ status }}"
+                            {% if result.status == status %}selected{% endif %}>
+                            {{ status | replace("_", " ") | title }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="actual-{{ result.id }}">
+                    Actual Result
+                </label>
+
+                <textarea id="actual-{{ result.id }}"
+                          name="actual_result"
+                          rows="3"
+                          {% if test_run.status != "in_progress" %}disabled{% endif %}>{{ result.actual_result }}</textarea>
+
+                <label for="notes-{{ result.id }}">
+                    Notes
+                </label>
+
+                <textarea id="notes-{{ result.id }}"
+                          name="notes"
+                          rows="2"
+                          {% if test_run.status != "in_progress" %}disabled{% endif %}>{{ result.notes }}</textarea>
+
+                {% if test_run.status == "in_progress" %}
+                    <button type="submit">Save Step Result</button>
+                {% endif %}
+
+            </form>
+
+        </div>
+    {% else %}
+        <p>No test steps found.</p>
+    {% endfor %}
+</section>
+
+<section class="card">
+    <h2>Complete Test Run</h2>
+
+    {% if test_run.status == "in_progress" %}
+
+        <p>All steps must have a result before completing the test.</p>
+
+        <form method="post"
+              action="/test-runs/{{ test_run.id }}/complete"
+              data-confirm="Complete this test run?">
+
+            <button type="submit">Complete Test Run</button>
+
+        </form>
+
+    {% else %}
+
+        <p>
+            Final Result:
+            <strong>{{ test_run.status | upper }}</strong>
+        </p>
+
+        <p>Completed At: {{ test_run.completed_at | localtime }}</p>
+
+    {% endif %}
+</section>
+
+<div class="actions">
+    <a href="/test-cases/{{ test_case.id }}/runs">
+        View Execution History
+    </a>
+
+    <a href="/requirements/{{ requirement.id }}">
+        Back to Requirement
+    </a>
+</div>
+
+{% endblock %}

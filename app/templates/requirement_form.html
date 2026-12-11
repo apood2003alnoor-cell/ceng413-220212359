@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Requirement Form{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Requirement Form</h1>
+    <p>Epic: {{ epic.title }}</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ action }}">
+        <label for="title">Requirement Name</label>
+        <input type="text" id="title" name="title"
+               value="{{ title }}" maxlength="200" required>
+
+        <label for="acceptance_criteria">
+            Acceptance Criteria
+        </label>
+
+        <textarea id="acceptance_criteria"
+                  name="acceptance_criteria"
+                  maxlength="5000"
+                  placeholder="Enter acceptance criteria">{{ acceptance_criteria }}</textarea>
+
+        <div class="actions">
+            <button type="submit">Save Requirement</button>
+
+            <a href="/projects/{{ epic.project_id }}/requirements">
+                Cancel
+            </a>
+        </div>
+    </form>
+</section>
+{% endblock %}

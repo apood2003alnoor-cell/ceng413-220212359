@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.description }}</p>
+
+    {% if project.archived %}
+        <p>This project is archived.</p>
+    {% endif %}
+
+    <div class="actions">
+        <a class="button" href="/projects/{{ project.id }}/edit">
+            Edit Project
+        </a>
+
+        <a class="button" href="/projects/{{ project.id }}/requirements">
+            Requirements
+        </a>
+
+        <a class="button" href="/projects/{{ project.id }}/sprints">
+            Sprints
+        </a>
+<a class="button" href="/projects/{{ project.id }}/traceability">
+    Traceability
+</a>
+
+        {% if not project.archived %}
+            <form method="post"
+                  action="/projects/{{ project.id }}/archive"
+                  data-confirm="Archive this project?">
+                <button type="submit">Archive Project</button>
+            </form>
+        {% else %}
+            <form method="post"
+                  action="/projects/{{ project.id }}/restore">
+                <button type="submit">Restore Project</button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+
+<section class="card">
+    <h2>Epics</h2>
+
+    <div class="actions">
+        <a class="button" href="/projects/{{ project.id }}/epics/new">
+            Add Epic
+        </a>
+
+        {% if show_archived %}
+            <a href="?show_archived=0">Hide Archived</a>
+        {% else %}
+            <a href="?show_archived=1">Show Archived</a>
+        {% endif %}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Epic</th>
+                <th>Description</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for epic in epics %}
+            <tr>
+                <td>{{ epic.title }}</td>
+                <td>{{ epic.description }}</td>
+                <td>{{ epic.priority | capitalize }}</td>
+                <td>
+                    {{ "Archived" if epic.archived else "Active" }}
+                </td>
+                <td>
+                    <div class="actions">
+                        <a href="/epics/{{ epic.id }}/edit">Edit</a>
+
+                        <a href="/epics/{{ epic.id }}/requirements/new">
+                            Add Requirement
+                        </a>
+
+                        {% if epic.archived %}
+                            <form method="post"
+                                  action="/epics/{{ epic.id }}/restore">
+                                <button type="submit">Restore</button>
+                            </form>
+                        {% else %}
+                            <form method="post"
+                                  action="/epics/{{ epic.id }}/archive"
+                                  data-confirm="Archive this epic?">
+                                <button type="submit">Archive</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No epics found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/projects">Back to Projects</a>
+</section>
+{% endblock %}

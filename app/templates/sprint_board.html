@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Sprint Board</h1>
+<p>{{ project.title }} / {{ sprint.title }}</p>
+
+<p>
+    <a class="button" href="/sprints/{{ sprint.id }}">
+        Back to Sprint
+    </a>
+</p>
+
+<div class="card">
+    <h2>Testing Overview</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Total Tests</th>
+                <th>Passed</th>
+                <th>Failed</th>
+                <th>Waiting</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ total }}</td>
+                <td style="color: green;">{{ passed }}</td>
+                <td style="color: red;">{{ failed }}</td>
+                <td style="color: orange;">{{ waiting }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Testing Progress: {{ progress }}%</h3>
+
+    <progress
+        value="{{ progress }}"
+        max="100"
+        style="width: 100%; height: 25px;">
+    </progress>
+</div>
+
+{% for item in board %}
+
+<div class="card">
+
+    <h2>
+        REQ-{{ item.requirement.id }}:
+        {{ item.requirement.title }}
+    </h2>
+
+    <p>
+        Requirement Status:
+
+        {% if item.status == "verified" %}
+            <strong style="color: green;">VERIFIED</strong>
+        {% elif item.status == "failed" %}
+            <strong style="color: red;">FAILED</strong>
+        {% else %}
+            <strong style="color: orange;">WAITING</strong>
+        {% endif %}
+    </p>
+
+    <p>
+        <a href="/requirements/{{ item.requirement.id }}">
+            View Requirement
+        </a>
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Test Case</th>
+                <th>Status</th>
+                <th>Latest Run</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for case in item.cases %}
+
+            <tr>
+                <td>
+                    TC-{{ case.test_case.id }}:
+                    {{ case.test_case.title }}
+                </td>
+
+                <td>
+                    {% if case.status == "passed" %}
+                        <strong style="color: green;">
+                            PASSED
+                        </strong>
+                    {% elif case.status == "failed" %}
+                        <strong style="color: red;">
+                            FAILED
+                        </strong>
+                    {% else %}
+                        <strong style="color: orange;">
+                            WAITING
+                        </strong>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if case.latest_run %}
+                        <a href="/test-runs/{{ case.latest_run.id }}">
+                            RUN-{{ case.latest_run.id }}
+                        </a>
+                    {% else %}
+                        Not executed
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="/test-cases/{{ case.test_case.id }}/runs/new">
+                        Start Test
+                    </a>
+
+                    |
+
+                    <a href="/test-cases/{{ case.test_case.id }}/runs">
+                        History
+                    </a>
+                </td>
+            </tr>
+
+        {% else %}
+
+            <tr>
+                <td colspan="4">No test cases found.</td>
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="card">
+    <p>No requirements assigned to this sprint.</p>
+</div>
+
+{% endfor %}
+
+{% endblock %}

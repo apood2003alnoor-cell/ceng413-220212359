@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Start Test Execution</h1>
+
+<div class="card">
+    <h2>{{ test_case.title }}</h2>
+
+    <p>Requirement: {{ requirement.title }}</p>
+    <p>Test Case: TC-{{ test_case.id }}</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if sprints %}
+
+    <form method="post"
+          action="/test-cases/{{ test_case.id }}/runs">
+
+        <label for="sprint_id">Select Sprint</label>
+
+        <select id="sprint_id" name="sprint_id" required>
+            <option value="">Choose a sprint</option>
+
+            {% for sprint in sprints %}
+                <option value="{{ sprint.id }}">
+                    {{ sprint.title }} ({{ sprint.status }})
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="executed_by">Executed By</label>
+
+        <input type="text"
+               id="executed_by"
+               name="executed_by"
+               maxlength="200"
+               placeholder="Enter your name">
+
+        <label for="notes">Notes</label>
+
+        <textarea id="notes"
+                  name="notes"
+                  rows="4"
+                  maxlength="5000"
+                  placeholder="Optional execution notes"></textarea>
+
+        <button type="submit" class="btn">
+            Start Test Run
+        </button>
+
+        <a class="btn secondary"
+           href="/requirements/{{ requirement.id }}">
+            Cancel
+        </a>
+
+    </form>
+
+    {% else %}
+
+        <p>This requirement must be assigned to a sprint before testing.</p>
+
+        <a class="btn"
+           href="/projects/{{ requirement.epic.project_id }}/sprints">
+            View Sprints
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

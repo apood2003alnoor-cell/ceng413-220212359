@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Sprints</h1>
+
+<p>Project: {{ project.title }}</p>
+
+<div class="actions">
+    <a class="button" href="/projects/{{ project.id }}/sprints/new">
+        Create Sprint
+    </a>
+
+    <a class="button secondary" href="/projects/{{ project.id }}">
+        Back to Project
+    </a>
+</div>
+
+<div class="card">
+    {% if sprints %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Sprint Name</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for sprint in sprints %}
+            <tr>
+                <td>SPR-{{ sprint.id }}</td>
+                <td>{{ sprint.title }}</td>
+                <td>{{ sprint.start_date }}</td>
+                <td>{{ sprint.end_date }}</td>
+                <td>{{ sprint.status | capitalize }}</td>
+                <td>
+                    <a href="/sprints/{{ sprint.id }}">View</a>
+                    |
+                    <a href="/sprints/{{ sprint.id }}/edit">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+    <p>No sprints found. Create your first sprint.</p>
+
+    {% endif %}
+</div>
+
+{% endblock %}

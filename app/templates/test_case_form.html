@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Test Case Form{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Test Case Form</h1>
+
+    <p>Requirement: {{ requirement.title }}</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ action }}">
+        <label for="title">Test Case Name</label>
+
+        <input type="text" id="title" name="title"
+               value="{{ title }}" maxlength="200" required>
+
+        <h2>Test Steps</h2>
+
+        <div id="test-steps">
+            {% for step in steps %}
+                <div class="step-row">
+                    <input type="text" name="step"
+                           value="{{ step }}"
+                           placeholder="Enter test step"
+                           maxlength="2000" required>
+
+                    <button type="button" data-remove-step>
+                        Remove
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+
+        <p>
+            <button type="button" data-add-step>
+                + Add Step
+            </button>
+        </p>
+
+        <div class="actions">
+            <button type="submit">Save Test Case</button>
+
+            <a href="/requirements/{{ requirement.id }}">
+                Back to Requirement
+            </a>
+        </div>
+    </form>
+</section>
+{% endblock %}

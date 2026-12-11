@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Requirements Traceability</h1>
+<p>Project: {{ project.title }}</p>
+
+<p>
+    <a class="button" href="/projects/{{ project.id }}">
+        Back to Project
+    </a>
+</p>
+
+<div class="card">
+    <h2>Traceability Matrix</h2>
+
+    <p>
+        Track the relationship between epics, requirements,
+        test cases, test steps and execution results.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Epic</th>
+                <th>Requirement</th>
+                <th>Test Case</th>
+                <th>Test Steps</th>
+                <th>Execution History</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in traceability %}
+            <tr>
+                <td>
+                    {{ item.epic.title }}
+                </td>
+
+                <td>
+                    <a href="/requirements/{{ item.requirement.id }}">
+                        REQ-{{ item.requirement.id }}
+                        <br>
+                        {{ item.requirement.title }}
+                    </a>
+                </td>
+
+                <td>
+                    TC-{{ item.test_case.id }}
+                    <br>
+                    {{ item.test_case.title }}
+                </td>
+
+                <td>
+                    <ol>
+                        {% for step in item.steps %}
+                        <li>{{ step.instruction }}</li>
+                        {% else %}
+                        <li>No test steps.</li>
+                        {% endfor %}
+                    </ol>
+                </td>
+
+                <td>
+                    {% for run in item.runs %}
+
+                    <p>
+                        <a href="/test-runs/{{ run.id }}">
+                            RUN-{{ run.id }}
+                        </a>
+
+                        {% if run.status == "passed" %}
+                            <strong style="color: green;">
+                                PASSED
+                            </strong>
+                        {% elif run.status == "failed" %}
+                            <strong style="color: red;">
+                                FAILED
+                            </strong>
+                        {% else %}
+                            <strong style="color: orange;">
+                                IN PROGRESS
+                            </strong>
+                        {% endif %}
+                    </p>
+
+                    {% else %}
+                        <p>Not executed</p>
+                    {% endfor %}
+
+                    <a href="/test-cases/{{ item.test_case.id }}/runs">
+                        View History
+                    </a>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="5">
+                    No traceability records found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

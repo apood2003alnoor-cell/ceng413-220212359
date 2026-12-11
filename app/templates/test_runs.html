@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Execution History{% endblock %}
+
+{% block content %}
+
+<h1>Test Execution History</h1>
+
+<section class="card">
+
+    <h2>{{ test_case.title }}</h2>
+
+    <p>Test Case: TC-{{ test_case.id }}</p>
+    <p>Requirement: {{ requirement.title }}</p>
+
+    <div class="actions">
+        <a class="btn"
+           href="/test-cases/{{ test_case.id }}/runs/new">
+            Start New Test Run
+        </a>
+
+        <a class="btn secondary"
+           href="/requirements/{{ requirement.id }}">
+            Back to Requirement
+        </a>
+    </div>
+
+</section>
+
+<section class="card">
+
+    <h2>Previous Test Runs</h2>
+
+    {% if runs %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Run ID</th>
+                    <th>Test Case</th>
+                    <th>Sprint</th>
+                    <th>Executed By</th>
+                    <th>Status</th>
+                    <th>Started At</th>
+                    <th>Completed At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for run in runs %}
+
+                    <tr>
+                        <td>RUN-{{ run.id }}</td>
+
+                        <td>{{ run.test_case_title }}</td>
+
+                        <td>{{ run.sprint.title }}</td>
+
+                        <td>{{ run.executed_by or "Not specified" }}</td>
+
+                        <td>
+                            {% if run.status == "passed" %}
+                                <strong style="color: green;">
+                                    PASSED
+                                </strong>
+                            {% elif run.status == "failed" %}
+                                <strong style="color: red;">
+                                    FAILED
+                                </strong>
+                            {% else %}
+                                <strong style="color: orange;">
+                                    IN PROGRESS
+                                </strong>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ run.started_at | localtime }}
+                        </td>
+
+                        <td>
+                            {{ run.completed_at | localtime }}
+                        </td>
+
+                        <td>
+                            <a href="/test-runs/{{ run.id }}">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    {% else %}
+
+        <p>No test runs have been recorded yet.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

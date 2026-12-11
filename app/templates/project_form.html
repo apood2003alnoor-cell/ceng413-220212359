@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Project Form{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Project Form</h1>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ action }}">
+        <label for="title">Project Name</label>
+        <input type="text" id="title" name="title"
+               value="{{ title }}" maxlength="200" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description"
+                  maxlength="5000">{{ description }}</textarea>
+
+        <div class="actions">
+            <button type="submit">Save Project</button>
+            <a href="/projects">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

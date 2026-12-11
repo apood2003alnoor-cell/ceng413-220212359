@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tracker{% endblock %} · Requirements, Sprints and Tests Tracker</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Requirements, Sprints and Tests Tracker</a>
+    <nav>
+      <a href="/projects">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <p class="role">Role: {{ role }}</p>
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

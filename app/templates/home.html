@@ -1,101 +1,83 @@
 
 {% extends "base.html" %}
 
-{% block title %}Home{% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block content %}
 
-<section class="card">
-    <h1>Requirements, Sprints and Tests Tracker</h1>
+<div class="dashboard-heading">
+    <span class="eyebrow">PROJECT WORKSPACE</span>
+    <h1>Dashboard</h1>
+    <p>Manage your projects, requirements, sprints and testing.</p>
+</div>
 
+<section class="dashboard-hero">
+    <span class="hero-label">SOFTWARE QUALITY MANAGEMENT</span>
+    <h1>Build better software.<br>Deliver with confidence.</h1>
     <p>
-        Manage software projects, track functional requirements,
-        plan sprints, execute test cases and monitor software quality
-        in one integrated platform.
+        Plan your projects, track requirements and monitor
+        software quality in one integrated workspace.
     </p>
-
-    <a class="button" href="/projects">
-        Open Projects
-    </a>
+    <div class="actions">
+        <a class="button hero-button" href="/projects">
+            Open Projects &rarr;
+        </a>
+        <a class="button hero-outline" href="/projects/new">
+            + New Project
+        </a>
+    </div>
 </section>
 
-<h2>Project Workspace</h2>
+<div class="dashboard-heading">
+    <h2>Workspace Modules</h2>
+    <p>Everything you need to manage your software lifecycle.</p>
+</div>
 
-<ul class="cards">
+{% set modules = [
+    ("01", "Project Management", "Create projects, organize epics and manage priorities."),
+    ("02", "Requirements", "Define functional requirements and acceptance criteria."),
+    ("03", "Sprint Planning", "Plan sprints and organize project requirements."),
+    ("04", "Test Execution", "Create test cases, execute steps and record results."),
+    ("05", "Sprint Board", "Monitor testing progress and requirement statuses."),
+    ("06", "Traceability", "Track relationships between requirements and test cases.")
+] %}
 
+<ul class="cards dashboard-modules">
+    {% for number, name, description in modules %}
     <li>
-        <h2>Project Management</h2>
-        <p>Create projects, organize epics and manage priorities.</p>
-        <a class="button" href="/projects">Manage Projects</a>
+        <span class="module-icon">{{ number }}</span>
+        <h2>{{ name }}</h2>
+        <p>{{ description }}</p>
+        <a class="module-link" href="/projects">
+            Open Workspace &rarr;
+        </a>
     </li>
-
-    <li>
-        <h2>Requirements Management</h2>
-        <p>Define functional requirements and acceptance criteria.</p>
-        <a class="button" href="/projects">View Requirements</a>
-    </li>
-
-    <li>
-        <h2>Sprint Planning</h2>
-        <p>Create sprints, assign requirements and manage sprint dates.</p>
-        <a class="button" href="/projects">Manage Sprints</a>
-    </li>
-
-    <li>
-        <h2>Test Execution</h2>
-        <p>Create test cases, execute steps and record results.</p>
-        <a class="button" href="/projects">Manage Tests</a>
-    </li>
-
-    <li>
-        <h2>Sprint Board</h2>
-        <p>Monitor testing progress and requirement statuses.</p>
-        <a class="button" href="/projects">View Sprint Boards</a>
-    </li>
-
-    <li>
-        <h2>Traceability</h2>
-        <p>Track relationships between requirements and test cases.</p>
-        <a class="button" href="/projects">View Traceability</a>
-    </li>
-
+    {% endfor %}
 </ul>
 
 <section class="card">
     <h2>Team Roles</h2>
+    <p>Responsibilities across the project lifecycle.</p>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Role</th>
-                <th>Responsibilities</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Project Manager</td>
-                <td>Projects, epics, sprints and progress monitoring.</td>
-            </tr>
-            <tr>
-                <td>Business Analyst</td>
-                <td>Functional requirements and acceptance criteria.</td>
-            </tr>
-            <tr>
-                <td>QA Analyst</td>
-                <td>Test cases, test execution and quality verification.</td>
-            </tr>
-        </tbody>
-    </table>
-</section>
+    <div class="team-grid">
+        <div class="team-card">
+            <span class="module-icon">PM</span>
+            <h3>Project Manager</h3>
+            <p>Projects, epics, sprints and progress monitoring.</p>
+        </div>
 
-<section class="card">
-    <h2>About This Project</h2>
-    <p><strong>Course:</strong> CENG413</p>
-    <p><strong>Developer:</strong> Abdulrahman Alnoor</p>
-    <p><strong>Student ID:</strong> 220212359</p>
-    <p><strong>University:</strong> Istanbul Okan University</p>
-    <p><strong>Academic Year:</strong> 2026-2027</p>
-    <p>Built with FastAPI, PostgreSQL, HTML, CSS, JavaScript and Docker.</p>
+        <div class="team-card">
+            <span class="module-icon">BA</span>
+            <h3>Business Analyst</h3>
+            <p>Requirements and acceptance criteria management.</p>
+        </div>
+
+        <div class="team-card">
+            <span class="module-icon">QA</span>
+            <h3>QA Analyst</h3>
+            <p>Test cases, execution results and verification.</p>
+        </div>
+    </div>
 </section>
 
 {% endblock %}

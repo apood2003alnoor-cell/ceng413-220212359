@@ -1,22 +1,106 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Tracker{% endblock %} · Requirements, Sprints and Tests Tracker</title>
-  <link rel="stylesheet" href="/static/css/app.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Tracker{% endblock %} | Project Tracker</title>
+    <link rel="stylesheet" href="/static/css/app.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/">Requirements, Sprints and Tests Tracker</a>
-    <nav>
-      <a href="/projects">Projects</a>
-    </nav>
-  </header>
-  <main>
-    <p class="role">Role: {{ role }}</p>
-    {% block content %}{% endblock %}
-  </main>
-  <script src="/static/js/app.js"></script>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <a class="sidebar-brand" href="/">
+            <span class="brand-icon">T</span>
+            <div>
+                <strong>Tracker</strong>
+                <small>Project Workspace</small>
+            </div>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Dashboard
+            </a>
+
+            <a href="/projects" class="{% if request.url.path.startswith('/projects') %}active{% endif %}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+                Projects
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="developer-label">DEVELOPED BY</div>
+
+            <div class="developer-profile">
+                <div class="developer-avatar">AA</div>
+                <div>
+                    <strong>Abdulrahman Alnoor</strong>
+                    <small>Software Developer</small>
+                </div>
+            </div>
+
+            <div class="developer-details">
+
+                <small>Student ID</small>
+                <strong>220212359</strong>
+
+                <small>Course</small>
+                <strong>CENG413</strong>
+
+                <small>University</small>
+                <strong>Istanbul Okan University</strong>
+
+                <small>Academic Year</small>
+                <strong>2026 - 2027</strong>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <div class="app-content">
+
+        <header class="topbar">
+            <div class="topbar-title">
+                Requirements, Sprints and Tests Tracker
+            </div>
+
+            <div class="role">
+                Role: {{ role }}
+            </div>
+        </header>
+
+        <main class="page-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="app-footer">
+            Project Tracker &copy; 2026 | Developed by Abdulrahman Alnoor
+        </footer>
+
+    </div>
+
+</div>
+
+<script src="/static/js/app.js"></script>
+
 </body>
 </html>

@@ -20,7 +20,7 @@ RUN apt-get update \
 
 COPY --from=builder /install /usr/local
 
-RUN python -m pip install --no-cache-dir --upgrade pip==26.2.0
+RUN python -m pip uninstall --yes pip
 
 COPY --chown=appuser:appgroup app ./app
 COPY --chown=appuser:appgroup migrations ./migrations

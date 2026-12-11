@@ -1,4 +1,3 @@
-
 # Requirements, Sprints and Tests Tracker
 
 ## Project Information
@@ -116,7 +115,26 @@ $env:TEST_DATABASE_URL=$env:DATABASE_URL
 python -m pytest -v
 ```
 
-Latest recorded result: 33 passed, 1 warning.
+Latest recorded local result: 33 passed, 1 warning.
+
+Automated tests also completed successfully through GitHub Actions.
+
+## Manual Testing
+
+The following workflows were manually tested:
+
+- Project creation and editing.
+- Epic management.
+- Requirement creation and management.
+- Test case creation and duplication.
+- Sprint creation and requirement assignment.
+- Test execution with passed and failed results.
+- Test execution history.
+- Automatic requirement status calculation.
+- Sprint board and testing progress.
+- Traceability matrix.
+
+The requirement REQ-2 was successfully marked as VERIFIED after its linked test case TC-3 passed.
 
 ## Security
 
@@ -135,16 +153,44 @@ Local security scan results:
 
 ## CI/CD
 
-The GitHub Actions workflow includes automated tests, dependency auditing and Docker image building.
+The GitHub Actions workflow is configured in:
 
-Remote pipeline execution and VibeHub deployment verification are pending.
+.github/workflows/ci.yml
+
+The CI pipeline includes:
+
+- PostgreSQL service initialization.
+- Repository checkout.
+- Python environment setup.
+- Dependency installation.
+- Automated testing.
+- Dependency vulnerability auditing.
+- Docker image building.
+- Secret scanning.
+
+### CI Pipeline Verification
+
+- Platform: GitHub Actions
+- Workflow: CENG413 CI Pipeline
+- Job: Tests and Security
+- Branch: main
+- Commit: 040baad
+- Execution date: 11 December 2026
+- Status: Success
+- Total duration: 54 seconds
+
+All configured pipeline steps completed successfully.
+
+A non-blocking warning related to deprecated Node.js 20 action runtimes was reported.
+
+VibeHub deployment verification remains pending.
 
 ## AI Usage Log
 
 | Tool | Task | Changes |
 | --- | --- | --- |
 | Grok Build | Initial project development | Generated the initial application structure and core features. |
-| ChatGPT | Development assistance | Assisted with sprint management, test execution, traceability, Docker configuration, testing and documentation. |
+| ChatGPT | Development assistance | Assisted with sprint management, test execution, traceability, Docker configuration, testing, security, CI pipeline and documentation. |
 
 ### AI Mistake and Correction
 
@@ -162,4 +208,8 @@ The application was manually tested during development.
 
 ## Conclusion
 
-The application supports the core requirements management, sprint planning and test execution workflows. Local functionality, automated testing and security checks have been completed, with platform deployment verification remaining.
+The application supports the core requirements management, sprint planning and test execution workflows.
+
+Local functionality, automated testing, security checks, Docker image building and remote CI pipeline execution have been successfully verified.
+
+VibeHub integration, deployment verification and Market publication remain pending.

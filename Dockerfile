@@ -1,9 +1,8 @@
-
 FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir --upgrade pip
+RUN python -m pip install --no-cache-dir --upgrade pip==26.2.0
 
 COPY requirements.txt .
 
@@ -20,6 +19,8 @@ RUN apt-get update \
     && useradd -r -g appgroup -u 1000 appuser
 
 COPY --from=builder /install /usr/local
+
+RUN python -m pip install --no-cache-dir --upgrade pip==26.2.0
 
 COPY --chown=appuser:appgroup app ./app
 COPY --chown=appuser:appgroup migrations ./migrations

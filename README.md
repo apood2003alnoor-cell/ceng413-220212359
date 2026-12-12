@@ -1,113 +1,169 @@
 # Requirements, Sprints and Tests Tracker
 
-## Project Information
+## 1. Project Information
 
-- Developer: Abdulrahman Alnoor
-- University: Istanbul Okan University
-- Course: CENG413
-- Academic Year: 2026-2027
+- **Developer:** Abdulrahman Alnoor
+- **Student ID:** 220212359
+- **University:** Istanbul Okan University
+- **Course:** CENG413
+- **Academic Year:** 2026-2027
 
-## Overview
+## 2. Project Overview
 
-A web application for managing projects, epics, functional requirements, sprints, test cases, test execution and requirement verification.
+The Requirements, Sprints and Tests Tracker is a web application developed to help manage software projects and their development process.
 
-## Features
+The application allows users to manage projects, epics, functional requirements, sprints, test cases and test execution results.
 
-- Create, edit and archive projects and epics.
+It also provides requirement traceability and automatic status calculation to help track project progress and testing activities.
+
+## 3. Main Features
+
+- Create, edit, archive and restore projects.
+- Create, edit and manage epics.
 - Manage functional requirements and acceptance criteria.
 - Search and filter requirements.
-- Create and copy test cases with ordered test steps.
+- Create, edit and copy test cases.
+- Add and manage ordered test steps.
 - Create and manage sprints.
 - Add and remove requirements from sprints.
-- Execute test cases and record step results.
+- Change sprint status.
+- Execute test cases and record individual step results.
 - Calculate test and requirement statuses automatically.
-- View sprint progress and test execution history.
+- View sprint progress and execution history.
 - View requirement traceability.
 
-## User Roles
+## 4. User Roles
 
-- Project Manager: manages projects, epics and sprints.
-- Business Analyst: manages requirements and acceptance criteria.
-- QA Analyst: manages test cases and execution results.
+The application includes three role descriptions:
 
-These roles describe responsibilities. Authentication and role-based access control are not implemented.
+- **Project Manager:** Manages projects, epics and sprints.
+- **Business Analyst:** Manages requirements and acceptance criteria.
+- **QA Analyst:** Manages test cases and execution results.
 
-## Technologies
+These roles describe responsibilities within the project. Authentication and role-based access control have not been implemented.
+
+## 5. Technologies Used
 
 - Python 3.12
 - FastAPI
 - PostgreSQL
 - SQLAlchemy
 - Jinja2
-- HTML, CSS and JavaScript
+- HTML
+- CSS
+- JavaScript
 - Docker
 - Pytest
 - GitHub Actions
+- VibeHub
+- Gitleaks
+- pip-audit
 
-## Local Setup
+## 6. Project Structure
 
-Start PostgreSQL:
+The main project files and directories include:
+
+- `app/` - Application source code.
+- `app/main.py` - FastAPI application entry point.
+- `app/models.py` - Database models.
+- `app/routes.py` - Application routes.
+- `app/templates/` - HTML templates.
+- `app/static/` - CSS and JavaScript files.
+- `migrations/` - Database migration files.
+- `tests/` - Automated tests.
+- `.github/workflows/ci.yml` - GitHub Actions CI workflow.
+- `Dockerfile` - Application container configuration.
+- `docker-compose.yml` - Local PostgreSQL configuration.
+- `requirements.txt` - Pinned Python dependencies.
+- `requirements-dev.in` - Development dependencies.
+
+## 7. Local Setup
+
+### Start PostgreSQL
 
 ```bash
 docker compose up -d --wait
 ```
 
-Build the application:
+### Build the Docker Image
 
 ```bash
 docker build -t ceng413-tracker .
 ```
 
-Run the application:
+### Run the Application
 
 ```bash
 docker run -d --name tracker-app --network ceng413-tracker_default -p 127.0.0.1:8001:8000 --memory 512m --cpus 1 -e "DATABASE_URL=postgresql://tracker:tracker@postgres:5432/tracker" ceng413-tracker
 ```
 
-Open http://localhost:8001
+Open the application:
 
-If tracker-app already exists, remove that container before running the command again.
+http://localhost:8001
 
-## Environment Variables
+If the container already exists, start it using:
+
+```bash
+docker start tracker-app
+```
+
+### Stop the Application
+
+```bash
+docker stop tracker-app
+docker compose stop
+```
+
+## 8. Environment Variables
 
 | Variable | Description |
-| --- | --- |
+|---|---|
 | DATABASE_URL | PostgreSQL connection URL |
 | PORT | Application port, default 8000 |
 | TEST_DATABASE_URL | Separate testing database URL |
 
-The database credentials in the local setup are development-only examples.
+The database credentials used in the local setup are development-only examples. Production configuration is provided through environment variables.
 
-## Health Checks
+## 9. Health Checks
 
-- GET /healthz: application health.
-- GET /readyz: database connectivity.
+The application provides two health endpoints:
 
-## Status Calculation
+- `GET /healthz` - Checks whether the application is running.
+- `GET /readyz` - Checks database connectivity.
 
-- A test fails when any step fails.
-- A test passes when all steps pass.
-- A requirement fails when any linked test fails.
-- A requirement is verified when all linked tests pass.
-- Otherwise, the status is waiting.
+Both endpoints returned HTTP 200 during local testing.
 
-Sprint progress is calculated using the percentage of passed test cases.
+The VibeHub application logs also showed successful responses from these endpoints.
 
-## Automated Testing
+## 10. Status Calculation
 
-Install development dependencies:
+The application calculates test and requirement statuses based on test execution results.
+
+- A test case fails when at least one step fails.
+- A test case passes when all steps pass.
+- A requirement fails when any linked test case fails.
+- A requirement is verified when all linked test cases pass.
+- Otherwise, the requirement remains waiting.
+
+Sprint testing progress is calculated using the percentage of passed test cases.
+
+## 11. Automated Testing
+
+The project uses Pytest for automated testing.
+
+### Install Development Dependencies
 
 ```powershell
 python -m pip install -r requirements-dev.in
 ```
 
-Create the testing database once:
+### Create the Testing Database
 
 ```powershell
 docker compose exec postgres psql -U tracker -d postgres -c "CREATE DATABASE tracker_test;"
 ```
 
-Configure the testing environment:
+### Configure the Testing Environment
 
 ```powershell
 $env:DATABASE_URL="postgresql://tracker:tracker@localhost:54329/tracker_test"
@@ -115,49 +171,162 @@ $env:TEST_DATABASE_URL=$env:DATABASE_URL
 python -m pytest -v
 ```
 
-Latest recorded local result: 33 passed, 1 warning.
+### Recorded Test Results
 
-Automated tests also completed successfully through GitHub Actions.
+The latest recorded local test result was:
 
-## Manual Testing
+**33 passed, 1 warning.**
 
-The following workflows were manually tested:
+The warning was related to a Starlette TestClient deprecation notice.
 
-- Project creation and editing.
-- Epic management.
-- Requirement creation and management.
-- Test case creation and duplication.
-- Sprint creation and requirement assignment.
-- Test execution with passed and failed results.
-- Test execution history.
+Automated tests also completed successfully through the previously verified GitHub Actions pipeline.
+
+## 12. Manual Testing
+
+Manual testing was performed using a separate demonstration project to avoid changing the main project data.
+
+The following workflows were tested:
+
+### Project Management
+- Project creation.
+- Project editing.
+- Project archiving.
+- Project restoration.
+
+### Epic Management
+- Epic creation.
+- Epic editing.
+- Priority changes.
+- Epic archiving and restoration.
+
+### Requirements Management
+- Requirement creation.
+- Requirement editing.
+- Requirement searching.
+- Filtering requirements by epic.
+- Clearing filters.
+- Viewing requirement details.
+
+### Test Case Management
+- Test case creation.
+- Test case editing.
+- Test case duplication.
+- Test step management.
+
+### Sprint Management
+- Sprint creation.
+- Requirement assignment.
+- Requirement removal and reassignment.
+- Sprint status changes.
+- Sprint board review.
+
+### Test Execution
+- Test execution creation.
+- Individual step result recording.
+- Passed and failed test results.
+- Execution history.
 - Automatic requirement status calculation.
-- Sprint board and testing progress.
-- Traceability matrix.
+- Sprint testing progress.
 
-The requirement REQ-2 was successfully marked as VERIFIED after its linked test case TC-3 passed.
+### Requirement Traceability
 
-## Security
+The traceability matrix was reviewed to verify the relationships between:
 
-- Non-root Docker user.
+- Epics.
+- Requirements.
+- Test cases.
+- Test steps.
+- Test execution results.
+
+These manual tests covered selected application workflows. They do not represent a separate formal verification of every individual FR-01 to FR-24 requirement.
+
+### Recorded Manual Test Results
+
+Test date: 12 December 2026.
+
+Demonstration project: Demo Project Updated.
+
+Requirement: REQ-27 - User Login Updated.
+
+Sprint: SPR-3 - Sprint 1 - User Management.
+
+| Test Case | Execution ID | Recorded Result |
+|---|---|---|
+| TC-4 - Verify Login with Valid Credentials | RUN-8 | PASSED |
+| TC-5 - Verify Login with Invalid Credentials | RUN-9 | FAILED |
+
+These test results were simulated to verify the application's test management and execution features.
+
+They do not represent testing of a real authentication system, because authentication has not been implemented.
+
+The first test was recorded as passed, and the requirement status changed to VERIFIED.
+
+The second test included a deliberately failed step. The requirement status then changed to FAILED.
+
+Sprint testing progress changed from 100% to 50% after the failed execution.
+
+The results confirmed that the application's status calculation and execution tracking features worked as expected in this demonstration.
+
+## 13. Security
+
+The application includes the following security measures:
+
+- Non-root Docker runtime user.
 - Docker base image pinned by digest.
-- Pinned Python runtime dependencies.
+- Pinned Python dependencies.
 - Environment-based configuration.
-- Local CPU and memory limits.
-- Dependency vulnerability scanning with pip-audit.
-- Secret scanning with Gitleaks.
+- CPU and memory resource limits.
+- Multi-stage Docker build.
+- Dependency vulnerability scanning using pip-audit.
+- Secret scanning using Gitleaks.
+- Removal of pip from the final runtime image.
 
-Local security scan results:
+### Local Security Checks
+
+Recorded local results:
 
 - pip-audit: No known vulnerabilities found.
 - Gitleaks: No leaks found.
 
-## CI/CD
+### VibeHub Security Checks
+
+The initial container image scan identified several dependency vulnerabilities.
+
+The Dockerfile was subsequently updated. The final runtime image was modified to remove pip, reducing unnecessary software in the runtime environment.
+
+The updated image was built successfully and tested locally.
+
+The VibeHub release security checks were subsequently completed successfully for release `20261211.3`.
+
+The security scan and release status should be considered separately from the public HTTP 503 issue described below.
+
+## 14. Docker Configuration
+
+The project uses a multi-stage Docker build.
+
+The builder stage installs the application dependencies.
+
+The runtime stage:
+
+- Uses the pinned Python base image.
+- Copies the installed application dependencies.
+- Uses a non-root application user.
+- Excludes pip from the final runtime image.
+- Copies the application source code and migrations.
+- Exposes port 8000.
+- Includes a health check for `/healthz`.
+
+The Docker image was successfully built locally.
+
+The application container also passed local health and readiness checks.
+
+## 15. CI/CD
 
 The GitHub Actions workflow is configured in:
 
-.github/workflows/ci.yml
+`.github/workflows/ci.yml`
 
-The CI pipeline includes:
+The pipeline includes:
 
 - PostgreSQL service initialization.
 - Repository checkout.
@@ -168,48 +337,136 @@ The CI pipeline includes:
 - Docker image building.
 - Secret scanning.
 
-### CI Pipeline Verification
+### Previous CI Pipeline Verification
 
-- Platform: GitHub Actions
-- Workflow: CENG413 CI Pipeline
-- Job: Tests and Security
-- Branch: main
-- Commit: 040baad
-- Execution date: 11 December 2026
-- Status: Success
-- Total duration: 54 seconds
+- Platform: GitHub Actions.
+- Workflow: CENG413 CI Pipeline.
+- Job: Tests and Security.
+- Branch: main.
+- Verified commit: `040baad`.
+- Execution date: 11 December 2026.
+- Status: Success.
+- Total duration: 54 seconds.
 
-All configured pipeline steps completed successfully.
+All configured pipeline steps completed successfully in that recorded execution.
 
 A non-blocking warning related to deprecated Node.js 20 action runtimes was reported.
 
-VibeHub deployment verification remains pending.
+The Dockerfile was updated and pushed in a later commit. A new GitHub Actions execution must be checked before confirming that the latest commit has passed CI.
 
-## AI Usage Log
+## 16. VibeHub Deployment
 
-| Tool | Task | Changes |
-| --- | --- | --- |
-| Grok Build | Initial project development | Generated the initial application structure and core features. |
-| ChatGPT | Development assistance | Assisted with sprint management, test execution, traceability, Docker configuration, testing, security, CI pipeline and documentation. |
+The application was built and deployed through VibeHub.
 
-### AI Mistake and Correction
+### Deployment Information
+
+- Project: CENG413 - 220212359.
+- Release: 20261211.3.
+- Database: PostgreSQL 16.6.
+- Application port: 8000.
+- Cluster status: Running.
+- Release status: Live.
+- Internal health: Healthy.
+
+### Resource Configuration
+
+| Resource | Request | Limit |
+|---|---:|---:|
+| CPU | 10m | 300m |
+| Memory | 175Mi | 350Mi |
+
+The application logs confirmed successful server startup.
+
+The application also returned HTTP 200 responses to internal health and readiness checks.
+
+### Public Application URL
+
+https://ceng413-220212359.okan-uni.atptech.services
+
+### Current Deployment Issue
+
+The public application URL currently returns HTTP 503 Service Unavailable through the external gateway.
+
+This issue remains under investigation.
+
+Although the application starts successfully and its internal health checks return HTTP 200, public access has not yet been verified successfully.
+
+The issue has been prepared for discussion with the course instructor.
+
+Public end-to-end verification and Market publication remain pending.
+
+## 17. AI Usage Log
+
+AI tools were used as development assistants during different stages of the project.
+
+| Tool | Purpose |
+|---|---|
+| Grok Build | Assistance with the initial application structure and core features. |
+| ChatGPT | Development assistance, debugging, testing and code review. |
+| ChatGPT | Assistance with Docker, PostgreSQL and CI/CD configuration. |
+| ChatGPT | Security troubleshooting and vulnerability remediation guidance. |
+| ChatGPT | Documentation and README improvements. |
+
+### AI Assistance and Corrections
+
+AI suggestions were reviewed and tested during development.
 
 An incorrect test model import alias caused automated test errors. The import and its references were corrected, and the test suite subsequently passed all 33 tests.
 
-The application was manually tested during development.
+An initial Docker security improvement attempt did not resolve the reported container vulnerabilities. The runtime image was later modified to remove pip.
 
-## Current Limitations
+The revised Docker image was built and tested successfully.
 
-- Authentication and role-based permissions are not implemented.
+The application was also manually tested during development to verify its main workflows.
+
+AI tools were used for assistance, while implementation decisions, testing and corrections were reviewed during the project.
+
+## 18. Current Limitations
+
+The following limitations remain:
+
+- Authentication is not implemented.
+- Role-based access control is not implemented.
 - Evidence attachments are not implemented.
 - The sprint board updates when the page is loaded or refreshed.
-- VibeHub database integration and deployment are pending.
-- Market publication is pending.
+- Public access through the VibeHub gateway currently returns HTTP 503.
+- Public end-to-end verification remains pending.
+- Market publication remains pending.
 
-## Conclusion
+## 19. Demonstration Workflow
 
-The application supports the core requirements management, sprint planning and test execution workflows.
+The following workflow can be used during the project presentation:
 
-Local functionality, automated testing, security checks, Docker image building and remote CI pipeline execution have been successfully verified.
+1. Create a project.
+2. Create an epic.
+3. Create a functional requirement with acceptance criteria.
+4. Create a test case with ordered test steps.
+5. Create a sprint.
+6. Assign the requirement to the sprint.
+7. Execute the test case.
+8. Record passed and failed step results.
+9. Review the automatic requirement status.
+10. Open the sprint board and review testing progress.
+11. Open the traceability matrix and review execution history.
 
-VibeHub integration, deployment verification and Market publication remain pending.
+## 20. GitHub Repository
+
+Project repository:
+
+https://github.com/apood2003alnoor-cell/ceng413-220212359
+
+Main development branch: `main`.
+
+## 21. Conclusion
+
+The Requirements, Sprints and Tests Tracker was developed to support the main activities involved in software requirements management, sprint planning and software testing.
+
+The project includes project and epic management, requirements management, test case management, sprint planning, test execution and requirement traceability.
+
+Local functionality, selected manual workflows, automated testing, Docker image building and the previously recorded GitHub Actions pipeline execution were successfully verified.
+
+The application was also deployed to VibeHub, and its internal health and readiness checks were successful.
+
+However, public access through the VibeHub gateway still requires investigation because the external URL returns HTTP 503.
+
+Public deployment verification and Market publication remain the final pending activities.

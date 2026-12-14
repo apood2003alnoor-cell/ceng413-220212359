@@ -397,15 +397,14 @@ Public end-to-end verification and Market publication remain pending.
 
 ## 17. AI Usage Log
 
-AI tools were used as development assistants during different stages of the project.
+## 17. AI Usage Log
+
+AI tools were used as development assistants during the project.
 
 | Tool | Purpose |
 |---|---|
 | Grok Build | Assistance with the initial application structure and core features. |
-| ChatGPT | Development assistance, debugging, testing and code review. |
-| ChatGPT | Assistance with Docker, PostgreSQL and CI/CD configuration. |
-| ChatGPT | Security troubleshooting and vulnerability remediation guidance. |
-| ChatGPT | Documentation and README improvements. |
+| ChatGPT | Assistance with development, debugging, testing, and documentation. |
 
 ### AI Assistance and Corrections
 

@@ -298,8 +298,11 @@ ChatGPT	Assistance with development, debugging, testing, configuration and docum
 
 AI Assistance and Corrections
 AI suggestions were reviewed and tested before acceptance.
-- Mistake: An incorrect test model import alias introduced during AI-assisted development caused automated test errors. The import and its references were corrected, and all 33 automated tests subsequently passed.
-- Additional correction: An initial Docker security improvement did not resolve the reported vulnerabilities. The Dockerfile was updated to remove pip from the final runtime image, and the revised image was built, tested and scanned successfully.
+
+An incorrect test model import alias introduced during AI-assisted development caused automated test errors. The import and its references were corrected, and all 33 automated tests subsequently passed.
+
+An initial Docker security improvement did not resolve the reported vulnerabilities. The Dockerfile was updated to remove pip from the final runtime image, and the revised image was built, tested and scanned successfully.
+
 The specific AI tool responsible for the incorrect import was not recorded. Production credentials are managed through environment variables rather than committed to the repository. AI-assisted code is subject to the same automated tests, security checks and Docker build checks as other code.
 18. Current Limitations
 The following limitations remain:
@@ -337,4 +340,4 @@ Local functionality, selected manual workflows, automated testing, Docker image 
 
 The application was also deployed to VibeHub, and its internal health and readiness checks were successful.
 
-The public application was subsequently verified through a manual demonstration, and the application was published on VibeHub Market. The recorded automated tests, CI checks and security scan support the technical readiness of th
+The public application was subsequently verified through a manual demonstration, and the application was published on VibeHub Market. The recorded automated tests, CI checks and security scan support the technical readiness of the demonstrated workflows.
